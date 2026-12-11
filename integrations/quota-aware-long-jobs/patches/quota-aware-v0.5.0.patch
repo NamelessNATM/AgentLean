@@ -1,0 +1,324 @@
+diff --git a/scripts/codex_long_jobs.py b/scripts/codex_long_jobs.py
+index 9f0031c..63db1fe 100755
+--- a/scripts/codex_long_jobs.py
++++ b/scripts/codex_long_jobs.py
+@@ -34,6 +34,7 @@ from pathlib import Path
+ from typing import Any
+ 
+ import codex_environment as codex_env
++import quota_gate
+ 
+ VERSION = "0.5.0"
+ SCHEMA_VERSION = 1
+@@ -881,6 +882,9 @@ def deliver_queue(name: str, *, allow_possible_duplicate: bool = False) -> None:
+         binary, source = codex_env.discover_codex()
+         capabilities = codex_env.queue_capabilities(binary, QUEUE_HELP_TIMEOUT_SECONDS)
+         resume = capabilities["resume"]
++        if delivery.get("quota_guarded") and not quota_gate.check():
++            set_delivery(name, "pending", "quota-deferred")
++            return
+         attempt = int(delivery.get("queue_attempts", 0)) + 1
+         set_delivery(
+             name,
+@@ -1150,6 +1154,8 @@ def launch_headless(record: dict[str, Any]) -> None:
+ def dispatch_delivery(name: str, *, allow_possible_duplicate: bool = False) -> None:
+     record = read_job(name)
+     mode = record.get("delivery", {}).get("mode")
++    if record.get("delivery", {}).get("quota_guarded") and mode != "queue":
++        raise JobError("quota-guarded job cannot use another delivery mode")
+     if mode == "event-only":
+         set_delivery(
+             name, "disabled", record["delivery"].get("selection_reason", "event-only")
+@@ -1616,6 +1622,10 @@ def select_delivery(
+     queue_supported: bool = False,
+     queue_reason: str = "not-probed",
+ ) -> tuple[str, str]:
++    if requested == "quota-queue":
++        if not thread_id or not queue_supported:
++            raise JobError("quota-queue requires the exact thread and queue support")
++        return "queue", "requested-quota-queue"
+     if requested == "auto":
+         if thread_id:
+             if queue_supported:
+@@ -1715,7 +1725,7 @@ def command_start(args: argparse.Namespace) -> int:
+         thread_id = ""
+     queue_supported = False
+     queue_reason = "not-probed"
+-    if args.delivery in {"auto", "queue"} and thread_id:
++    if args.delivery in {"auto", "queue", "quota-queue"} and thread_id:
+         queue_supported, queue_reason = detect_queue_capability()
+     needs_tui_endpoint = args.delivery == "tui" or (
+         args.delivery in {"auto", "queue"} and thread_id and not queue_supported
+@@ -1750,6 +1760,7 @@ def command_start(args: argparse.Namespace) -> int:
+         "notify_user": not args.no_desktop_notify,
+         "delivery": {
+             "mode": mode,
++            **({"quota_guarded": True} if args.delivery == "quota-queue" else {}),
+             "status": "pending" if mode != "event-only" else "disabled",
+             "selection_reason": selection_reason,
+             "reason": selection_reason,
+@@ -2197,7 +2208,7 @@ def parser() -> argparse.ArgumentParser:
+     start.add_argument("--overwrite-log", action="store_true")
+     start.add_argument(
+         "--delivery",
+-        choices=["auto", "queue", "tui", "headless", "event-only"],
++        choices=["auto", "queue", "tui", "headless", "event-only", "quota-queue"],
+         default="auto",
+     )
+     start.add_argument(
+diff --git a/scripts/queue_wake.py b/scripts/queue_wake.py
+index f195c14..5bb7a3a 100644
+--- a/scripts/queue_wake.py
++++ b/scripts/queue_wake.py
+@@ -21,11 +21,12 @@ from pathlib import Path
+ from typing import Any
+ 
+ import codex_long_jobs as jobs
++import quota_gate
+ 
+ MAX_MESSAGE = 8 * 1024 * 1024
+ FINISHED = {"started", "consumed-after-resume", "consumed-concurrently"}
+ # These observations end an automatic attempt, but permit explicit reinspection.
+-STOPPED = FINISHED | {"absent", "timed-out"}
++STOPPED = FINISHED | {"absent", "timed-out", "quota-deferred"}
+ 
+ 
+ class RpcError(RuntimeError):
+@@ -226,7 +227,7 @@ def queue_entries(rpc: Rpc, thread: str) -> list[dict[str, Any]]:
+         seen.add(cursor)
+ 
+ 
+-def wake(rpc: Rpc, thread: str, token: str) -> dict[str, Any]:
++def wake(rpc: Rpc, thread: str, token: str, *, quota_guarded: bool = False) -> dict[str, Any]:
+     entries = queue_entries(rpc, thread)
+     matching = [
+         entry
+@@ -249,6 +250,8 @@ def wake(rpc: Rpc, thread: str, token: str) -> dict[str, Any]:
+     if resumed:
+         # Resumption dispatches the persisted queue in its existing order. It is
+         # independent of whether our completion currently occupies the head.
++        if quota_guarded and not quota_gate.check():
++            return {"status": "quota-deferred", "reason": "quota-not-admitted"}
+         rpc.call("thread/resume", {"threadId": thread, "excludeTurns": True})
+     # Resume and concurrent consumers may change both the queue and thread state.
+     entries = queue_entries(rpc, thread)
+@@ -266,6 +269,8 @@ def wake(rpc: Rpc, thread: str, token: str) -> dict[str, Any]:
+     try:
+         # Select the head atomically on the server. An explicit ID can bypass
+         # earlier input if another client reorders the queue after our snapshot.
++        if quota_guarded and not quota_gate.check():
++            return {"status": "quota-deferred", "reason": "quota-not-admitted"}
+         result = rpc.call("thread/queue/start", {"threadId": thread})
+     except RpcError as exc:
+         entries = queue_entries(rpc, thread)
+@@ -348,7 +353,10 @@ def run(name: str, *, retry: bool = False, wait_for_lock: bool = False) -> int:
+             rpc = None
+             try:
+                 with contextlib.closing(Rpc(endpoint)) as rpc:
+-                    result = wake(rpc, thread, token)
++                    if delivery.get("quota_guarded"):
++                        result = wake(rpc, thread, token, quota_guarded=True)
++                    else:
++                        result = wake(rpc, thread, token)
+             except (OSError, ValueError, KeyError, RuntimeError, TypeError) as exc:
+                 result = {"status": "pending", "reason": str(exc)[:1000]}
+             if rpc is not None:
+@@ -364,7 +372,7 @@ def run(name: str, *, retry: bool = False, wait_for_lock: bool = False) -> int:
+                 last = result
+             if result["status"] in FINISHED:
+                 return 0
+-            if result["status"] == "absent":
++            if result["status"] in {"absent", "quota-deferred"}:
+                 return 1
+             time.sleep(min(15, max(0, deadline - time.monotonic())))
+         jobs.atomic_write_json(
+diff --git a/scripts/quota_gate.py b/scripts/quota_gate.py
+new file mode 100644
+index 0000000..0f4bd83
+--- /dev/null
++++ b/scripts/quota_gate.py
+@@ -0,0 +1,90 @@
++"""Local admission policy for opt-in quota-guarded completion delivery."""
++import json
++import subprocess
++from pathlib import Path
++
++ALLOWED = {"PROCEED", "CAUTION"}
++ESTIMATE = 1
++
++
++def admits(data):
++    if not isinstance(data, dict):
++        return False
++    if data.get("version") != "2.0" or data.get("source") != "app_server":
++        return False
++    for field in ("decision", "five_hour_decision", "weekly_decision"):
++        value = data.get(field)
++        if not isinstance(value, str) or value not in ALLOWED:
++            return False
++    forecast = data.get("task_forecast")
++    if not isinstance(forecast, dict):
++        return False
++    estimate = forecast.get("estimated_five_hour_cost")
++    return (type(estimate) in (int, float) and estimate == ESTIMATE
++            and forecast.get("admission") == "ADMIT")
++
++
++def check():
++    """Fail closed while reporting the rejection category."""
++    import sys
++
++    def reject(reason):
++        print(f"[QUOTA GATE] DEFER: {reason}", file=sys.stderr)
++        return False
++
++    try:
++        result = subprocess.run(
++            [str(Path.home() / ".local/bin/codex-quota-check"),
++             "--estimate-five-hour", str(ESTIMATE)],
++            stdin=subprocess.DEVNULL,
++            capture_output=True,
++            text=True,
++            timeout=20,
++            check=False)
++
++        if result.returncode != 0:
++            return reject(
++                f"controller exit code {result.returncode}"
++            )
++
++        data = json.loads(result.stdout)
++
++        if not isinstance(data, dict):
++            return reject("invalid controller response")
++
++        if not admits(data):
++            forecast = data.get("task_forecast")
++            admission = (
++                forecast.get("admission")
++                if isinstance(forecast, dict)
++                else None
++            )
++
++            decisions = {
++                "PROCEED", "CAUTION", "RESTRICTED",
++                "WRAP_UP", "STOP", "QUOTA_UNKNOWN"
++            }
++
++            for field in (
++                "decision",
++                "five_hour_decision",
++                "weekly_decision"
++            ):
++                value = data.get(field)
++                if isinstance(value, str) and value in decisions:
++                    if value not in ALLOWED:
++                        return reject(f"{field}={value}")
++
++            if admission == "DEFER":
++                return reject("forecast deferred")
++
++            return reject("admission policy or schema mismatch")
++
++        return True
++
++    except subprocess.TimeoutExpired:
++        return reject("controller timed out after 20 seconds")
++    except (OSError, ValueError, TypeError,
++            subprocess.SubprocessError) as exc:
++        return reject(type(exc).__name__)
++
+diff --git a/tests/test_quota_queue.py b/tests/test_quota_queue.py
+new file mode 100644
+index 0000000..9d5ab51
+--- /dev/null
++++ b/tests/test_quota_queue.py
+@@ -0,0 +1,88 @@
++"""Mocked admission and boundary tests; never contact the real daemon."""
++import copy
++import json
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import Mock, patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
++import quota_gate
++import codex_long_jobs as jobs
++import queue_wake
++
++
++def good():
++    return {"version": "2.0", "source": "app_server", "decision": "PROCEED",
++            "five_hour_decision": "PROCEED", "weekly_decision": "PROCEED",
++            "task_forecast": {"estimated_five_hour_cost": 1.0, "admission": "ADMIT"}}
++
++
++class GateTests(unittest.TestCase):
++    def test_policy(self):
++        self.assertTrue(quota_gate.admits(good()))
++        for field in ("decision", "five_hour_decision", "weekly_decision"):
++            for status in ("RESTRICTED", "WRAP_UP", "STOP", "QUOTA_UNKNOWN", None, []):
++                with self.subTest(field=field, status=status):
++                    data = good(); data[field] = status
++                    self.assertFalse(quota_gate.admits(data))
++        data = good(); data["decision"] = "CAUTION"
++        self.assertTrue(quota_gate.admits(data))
++        for bad in ({}, None, [], {"version": "2.0"}):
++            self.assertFalse(quota_gate.admits(bad))
++        data = good(); data["task_forecast"]["admission"] = "DEFER"
++        self.assertFalse(quota_gate.admits(data))
++        data = good(); data["task_forecast"]["estimated_five_hour_cost"] = True
++        self.assertFalse(quota_gate.admits(data))
++
++    @patch("quota_gate.subprocess.run")
++    def test_controller_failure(self, run):
++        run.side_effect = subprocess.TimeoutExpired("check", 20)
++        self.assertFalse(quota_gate.check())
++        run.side_effect = None
++        for code, output in ((1, json.dumps(good())), (0, "bad JSON"), (0, "{}")):
++            run.return_value = subprocess.CompletedProcess([], code, output, "")
++            self.assertFalse(quota_gate.check())
++        run.return_value = subprocess.CompletedProcess([], 0, json.dumps(good()), "")
++        self.assertTrue(quota_gate.check())
++
++    def test_no_fallback(self):
++        with self.assertRaises(jobs.JobError):
++            jobs.select_delivery("quota-queue", "thread-id", None, "missing", queue_supported=False)
++        with self.assertRaises(jobs.JobError):
++            jobs.select_delivery("quota-queue", "", None, "missing", queue_supported=True)
++        self.assertEqual(jobs.select_delivery("quota-queue", "thread-id", None, "ok", queue_supported=True)[0], "queue")
++
++    def test_queue_rejection_before_dispatch(self):
++        record = {"status": "succeeded", "owner_thread_id": "thread-id",
++                  "delivery": {"mode": "queue", "status": "pending", "quota_guarded": True}}
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp)
++            with patch.object(jobs, "job_dir", return_value=path), \
++                 patch.object(jobs, "delivery_lock_file", return_value=path / "delivery.lock"), \
++                 patch.object(jobs, "read_job", return_value=record), \
++                 patch.object(jobs, "set_delivery") as set_delivery, \
++                 patch.object(jobs.codex_env, "discover_codex", return_value=("/fake/codex", "test")), \
++                 patch.object(jobs.codex_env, "queue_capabilities", return_value={"resume": True}), \
++                 patch.object(quota_gate, "check", return_value=False), \
++                 patch.object(jobs.subprocess, "run") as run, \
++                 patch.object(jobs, "launch_queue_wake") as launch:
++                jobs.deliver_queue("test")
++                set_delivery.assert_called_once_with("test", "pending", "quota-deferred")
++                run.assert_not_called(); launch.assert_not_called()
++                self.assertEqual(record["status"], "succeeded")
++
++    def test_recovery_rejection_before_rpc(self):
++        entry = {"id": "message", "input": [{"type": "text", "text": "done token"}]}
++        for status in ("idle", "notLoaded"):
++            with self.subTest(status=status):
++                rpc = Mock()
++                rpc.call.return_value = {"thread": {"status": {"type": status}}}
++                with patch.object(queue_wake, "queue_entries", return_value=[entry]), \
++                     patch.object(quota_gate, "check", return_value=False):
++                    result = queue_wake.wake(rpc, "thread", "token", quota_guarded=True)
++                self.assertEqual(result["status"], "quota-deferred")
++                self.assertTrue(all(c.args[0] == "thread/read" for c in rpc.call.call_args_list))
++        self.assertIn("quota-deferred", queue_wake.STOPPED)

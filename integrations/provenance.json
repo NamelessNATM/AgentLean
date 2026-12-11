@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "source": "Recovered private integration export, 2026-12-11",
+  "upstream": {
+    "long-jobs": {
+      "repository": "https://github.com/zycdev/codex-long-jobs",
+      "revision": "4a31fa2982f6724fdf4b00b651c610e08278cd2b",
+      "license": "MIT",
+      "release": "v0.5.0"
+    },
+    "quota-guard": {
+      "repository": "https://github.com/LUMOSSES/QuotaGuard",
+      "revision": "086c74e8a61b702c5f8a9666a7b6c11b2b3dc6dd",
+      "license": "MIT"
+    }
+  },
+  "recovered_sha256": {
+    "local-scripts/codex-quota-check": "81495773bca1f1e5f3b41a74534a886f363ab3c7be58eb4942328af0582e09d0",
+    "local-scripts/codex-long-jobs-quota": "4aa07df8cede2f103737ebafdc0c1a66e714cc940d3c74ca565a4858010f8cca",
+    "long-jobs/selected.patch": "3c2f772d6d9612d1bb42d2f58f22b5b407cda96d1521b69fa2436c81af46fb26",
+    "long-jobs/worktree/scripts/codex_long_jobs.py": "4e5cf07fd030b872d907e2894bbf810ca3d8a8229102ef9f3e1b40e13a2cb5d2",
+    "long-jobs/worktree/scripts/queue_wake.py": "3d876a26e36ab2b1936c08560ab7c966498a6acbe20692a2d348bdccbd58e12d",
+    "long-jobs/worktree/scripts/quota_gate.py": "fa13e20365941f065fd51e1c9742dda926a32f06e8b9a2da069c0041c218a552",
+    "long-jobs/worktree/tests/test_quota_queue.py": "4a8873afe794f99627817826e0b6ff0633e13c4367f21b6055258d1d0e27e3f6"
+  },
+  "published_sha256": {
+    "README.md": "b547290613507882e645f323bb7c2ae335648a64d882119d705b718392e9ad0a",
+    "VALIDATION.md": "46c4672bedb3e12de6b33f61717b2b52c688fd5727f997d3a617dba0a61888bf",
+    "quota-aware-long-jobs/README.md": "3a3debb7a970740457c1e93c8878ab66c8c5e88efa618c0b2ffa739b1ff07157",
+    "quota-aware-long-jobs/UPSTREAM.md": "9ce870e5263a4fdf1b4298730b7e3b6ce793474d0be2927c0ebd68494f4bab17",
+    "quota-aware-long-jobs/launcher/codex-long-jobs-quota": "4aa07df8cede2f103737ebafdc0c1a66e714cc940d3c74ca565a4858010f8cca",
+    "quota-aware-long-jobs/licenses/Codex-Long-Jobs-MIT.txt": "05e33d14168bd70ce17d862d8eda8f30fb09e6bf91ed5f21c7412cd1e090589b",
+    "quota-aware-long-jobs/licenses/QuotaGuard-MIT.txt": "78102efd837a381b7f67cc257c586b2a1f2997fbb35650171b3dc3e733e9a7f2",
+    "quota-aware-long-jobs/patches/quota-aware-v0.5.0.patch": "ee7af9bec64f59f71b4b8ad8de52a34c597f5f955261202b67ce5bf83208c988",
+    "quota-aware-long-jobs/tests/test_launcher.py": "93213faf811176f3ca57be79b4a4d55461c72c984099fd8c9630e843f12ed032",
+    "quota-controller/README.md": "206e81d174c73aa4ee87651c5d9da077e9386d6c908e36679a98be83053c97e5",
+    "quota-controller/codex-quota-check": "81495773bca1f1e5f3b41a74534a886f363ab3c7be58eb4942328af0582e09d0",
+    "quota-controller/tests/test_controller.py": "1f4204631f3062c6d96f1d4d72f8b9bdb686fdfb407979cb55265c996a4edd7a"
+  },
+  "upstream_blob_sha1": {
+    "scripts/codex_long_jobs.py": "9f0031c6ba5895d58d4109e3e6e427bab42e8dcc",
+    "scripts/queue_wake.py": "f195c1483c9cd2e134e6f8831208718b866a7c0a"
+  },
+  "note": "Original controller, launcher and tracked patch preserved. New-file diff hunks reproduce recovered quota_gate.py and test_quota_queue.py. No runtime histories or private state shipped."
+}

@@ -5,7 +5,7 @@
 **Purpose:** Read quota and checkpoint before exhaustion  
 **Upstream:** [LUMOSSES and contributors](https://github.com/LUMOSSES/QuotaGuard)  
 **License:** MIT  
-**Historical AgentLean environment:** Exact upstream checkout unrecorded; local policy differs
+**Historical AgentLean environment:** Recovered upstream revision `086c74e8a61b702c5f8a9666a7b6c11b2b3dc6dd`; local policy differs
 
 > [!NOTE]
 > The instructions below are upstream-documented entry points or a proposed AgentLean procedure. They are not a newly executed clean-install test. Inspect the release matching your client before changing configuration. Historical versions are maintainer-reported, not a locked dependency manifest.
@@ -36,7 +36,7 @@ Run `quotaguard status` in a target workspace before enabling policy or initiali
 | Thresholds | NORMAL / CAUTION / SAFE_LANDING | PROCEED / CAUTION / RESTRICTED / WRAP / STOP |
 | Long-job delivery | Not the upstream policy contract | Custom gate before queue and wake recovery |
 
-The local policy and wrapper are not included in this documentation pack. Installing upstream alone does not reproduce AgentLean's fail-closed behavior. The historical five-hour used-percentage thresholds were 60/75/85/90, with separate weekly checks and a forecast that included workers and verification. These are chosen operating limits, not provider limits or guaranteed optimal values.
+The [local controller and its policy](../../integrations/quota-controller/README.md) are published; validate them before use. Installing upstream alone does not reproduce AgentLean's fail-closed behavior. The historical five-hour used-percentage thresholds were 60/75/85/90, with separate weekly checks and a forecast that included workers and verification. These are chosen operating limits, not provider limits or guaranteed optimal values.
 
 ## Validation and rollback
 

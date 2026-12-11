@@ -25,7 +25,7 @@ Choose a genuine task with a starting revision, written requirements, bounded sc
 | C | [Headroom](components/headroom.md) | Correct provider routing; full evidence recovery |
 | D | [RTK](components/rtk.md), then [Context Mode](components/context-mode.md) | Output integrity, exit codes, approved tool access |
 | E | [Compact Handoff](components/compact-handoff.md) | Exact-session checkpoint recovery |
-| F | [QuotaGuard](components/quota-guard.md), then [Long Jobs](components/long-jobs.md) | Fail-closed admission if used; event-only completion first |
+| F | [QuotaGuard](components/quota-guard.md), then [Long Jobs](components/long-jobs.md) | [AgentLean quota-aware integration](../integrations/README.md); verify fail-closed admission if used; event-only completion first |
 | G | [Native model routing](components/model-routing.md) | Actual model, scope, ancestry, waiting, total cost |
 
 Order here is recommended for debugging and may differ from historical installation chronology. If a component has no measurable benefit or causes regressions, remove it. Don't install a feature solely to reach a higher level.

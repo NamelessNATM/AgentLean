@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export CODEX_HOME="$HOME/.codex"
+export CODEX_LONG_JOBS_CODEX_BIN="$HOME/.local/bin/codex"
+export CODEX_LONG_JOBS_STATE_DIR="$HOME/.codex/long-jobs-quota"
+
+ROOT="$HOME/tools/codex-long-jobs-quota"
+LJ="$ROOT/scripts/codex-long-jobs"
+
+case "${1:-}" in
+    start)
+        if [[ $# -lt 4 || "$3" != "--" ]]; then
+            echo "Usage: $0 start NAME -- COMMAND [ARGS...]"
+            exit 1
+        fi
+
+        NAME="$2"
+        shift 3
+
+        if [[ -z "${CODEX_THREAD_ID:-}" ]]; then
+            echo "Refusing launch: owner thread ID missing."
+            exit 1
+        fi
+
+        if ! python3 -c '
+import sys
+sys.path.insert(0, sys.argv[1])
+import quota_gate
+sys.exit(0 if quota_gate.check() else 1)
+' "$ROOT/scripts"; then
+            echo "Launch deferred by quota governor."
+            exit 1
+        fi
+
+        exec "$LJ" start \
+            --name "$NAME" \
+            --delivery quota-queue \
+            --viewer none \
+            -- "$@"
+        ;;
+
+    doctor|status|tail|cancel)
+        exec "$LJ" "$@"
+        ;;
+
+    retry-delivery|retry-wake)
+        if [[ $# -ne 3 || "$2" != "--name" ]]; then
+            echo "Retry requires --name NAME."
+            exit 1
+        fi
+        exec "$LJ" "$@"
+        ;;
+
+    *)
+        echo "Supported: start, doctor, status, tail,"
+        echo "cancel, retry-delivery, retry-wake"
+        exit 1
+        ;;
+esac

@@ -22,7 +22,7 @@ The inventory distinguishes upstream licenses found in the reviewed materials fr
 ## Additional attribution
 
 - Codex Compact Handoff acknowledges [tmastalirsch/claude-compact-handoff](https://github.com/tmastalirsch/claude-compact-handoff) as design inspiration; AgentLean preserves that credit.
-- AgentLean's original contribution is the combination, operating policy, observations and integration work. The local quota-aware Long Jobs patch derives from the upstream MIT project; it is not shipped here. Preserve copyright and license notices if distributing that patch later.
+- AgentLean's original contribution is the combination, operating policy, observations and integration work. The local quota-aware Long Jobs patch derives from the upstream MIT project; the [recovered patch](integrations/quota-aware-long-jobs/UPSTREAM.md) is now shipped with upstream notices and pinned revision.
 - AgentLean's MIT license covers original material in this repository only. Context Mode is source-available under ELv2; RTK's engine edition can be source-available under BUSL-1.1. Do not characterize the entire dependency stack as uniformly MIT or OSI-open-source.
 
 No dependency source, binary, credentials, or private transcripts are bundled in this documentation update. Linking to upstream installation instructions does not relicense them. License entries are informational, not a substitute for inspecting the exact release's files and notices. No upstream affiliation or endorsement is implied.

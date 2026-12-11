@@ -26,9 +26,11 @@ AgentLean is a living research and integration project. It combines existing ope
 
 Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided. A clean integrated install is not yet certified.
 
-**Configure your stack:** explore the [configuration library](configurations/README.md) for opt-in policies, model-routing examples, hook merge guidance and historical configuration diffs. The custom quota controller and modified Long Jobs launcher are not yet shipped; do not enable dependent policies until validated.
+**Configure your stack:** explore the [configuration library](configurations/README.md) for opt-in policies, model-routing examples, hook merge guidance and historical configuration diffs. Enable only the policies for components you have installed and verified.
 
 **Measure your own workflow:** use the [offline measurement toolkit](tools/README.md) to audit Codex transcripts, include worker consumption, find historical baseline candidates and diagnose polling regressions. No extra model calls or dependencies are required; review local output before sharing.
+
+**Schedule work safely:** review the [quota-aware execution integration](integrations/README.md), including the original controller, pinned Long Jobs patch, offline tests and manual setup. Live compatibility and G5.1 validation remain pending.
 
 ## Toolbox & credits
 
@@ -51,7 +53,7 @@ AgentLean builds on independent projects. Their authors deserve credit for the u
 
 [Full credits and license inventory](CREDITS.md) · [Compatibility matrix](docs/compatibility.md)
 
-Upstream license terms differ; AgentLean's MIT license covers its original material only. Exact historical dependency pins and the local quota-aware Long Jobs modification still need publication.
+Upstream license terms differ; AgentLean's MIT license covers its original material only. The quota-aware integration is now published with exact recovered upstream revisions; other historical dependency pins remain incomplete.
 
 ## Results
 
@@ -135,6 +137,8 @@ The diagram describes the intended architecture, not a claim that every branch w
 - [ ] Validate clean installations and pin a reproducible integrated configuration
 - [ ] Validate G5.1 hibernation alongside role-based routing
 - [x] Publish configuration examples and offline audit tooling
+- [x] Publish recovered quota controller and quota-aware Long Jobs patch
+- [ ] Validate a fresh patched checkout, full upstream suite and local installation
 - [ ] Re-run portable audit tools against historical production logs and expand parser coverage
 - [ ] Establish vanilla and controlled equivalent-work benchmarks
 - [ ] Measure combined cached, uncached, output and quota consumption
