@@ -100,31 +100,35 @@ The diagram describes the intended architecture, not a claim that every branch w
 
 AgentLean builds on independent projects. Their authors deserve credit for the underlying tools; AgentLean investigates how to combine and evaluate them.
 
-| Component | Purpose |
-| :--- | :--- |
-| Graphify | Structural code discovery, verified against source |
-| Headroom | Request-level context compression |
-| Ponytail Full | Focused implementation without unnecessary complexity |
-| [RTK](https://github.com/rtk-ai/rtk) | Command-aware output compression |
-| Context Mode | Bounded retrieval and evidence access |
-| [Compact Handoff](https://github.com/hlb7/codex-compact-handoff) | Context continuity across compaction |
-| [QuotaGuard](https://github.com/LUMOSSES/QuotaGuard) | Quota sensing and safe stopping |
-| [Codex Long Jobs](https://github.com/zycdev/codex-long-jobs) | Detached job supervision and completion delivery |
-| CodeBurn | Usage measurement, not a compression tool |
-| [OpenAI Codex](https://github.com/openai/codex) | First evaluated agent harness |
+[![Toolbox adoption sequence](assets/toolbox.svg)](docs/README.md)
 
-The remaining upstream links and exact version pins will be added after verification against the installed packages. Each upstream project retains its own license. The local experiments include a modified quota-aware Long Jobs integration that is not bundled in this initial release.
+| Component | Purpose | Guide |
+| :--- | :--- | :--- |
+| [CodeBurn](https://github.com/getagentseal/codeburn) | Measure usage; does not itself compress inference | [Read guide](docs/components/codeburn.md) |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Graph-guided repository discovery | [Read guide](docs/components/graphify.md) |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | Compress selected request content; recover original evidence | [Read guide](docs/components/headroom.md) |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Reduce unnecessary implementation complexity | [Read guide](docs/components/ponytail.md) |
+| [RTK](https://github.com/rtk-ai/rtk) | Filter command output | [Read guide](docs/components/rtk.md) |
+| [Context Mode](https://github.com/mksglu/context-mode) | Bound tool-output exposure and retrieve relevant evidence | [Read guide](docs/components/context-mode.md) |
+| [Codex Compact Handoff](https://github.com/hlb7/codex-compact-handoff) | Preserve handoffs across compaction | [Read guide](docs/components/compact-handoff.md) |
+| [QuotaGuard](https://github.com/LUMOSSES/QuotaGuard) | Read quota and checkpoint before exhaustion | [Read guide](docs/components/quota-guard.md) |
+| [Codex Long Jobs](https://github.com/zycdev/codex-long-jobs) | Detached execution and owner-thread completion delivery | [Read guide](docs/components/long-jobs.md) |
+| [Native model routing](https://github.com/openai/codex) | Role-based delegation using native agent tools | [Read guide](docs/components/model-routing.md) |
+
+[Full credits and license inventory](CREDITS.md) · [Compatibility matrix](docs/compatibility.md)
+
+Upstream license terms differ; AgentLean's MIT license covers its original material only. Exact historical dependency pins and the local quota-aware Long Jobs modification still need publication.
 
 ## Getting started
 
-This initial public version is a research record and integration roadmap, not yet a tested universal installer. Portable configurations, sanitized audit scripts and installation recipes are planned.
-
-Start by measuring your own workload, then introduce one optimization at a time. Back up existing configuration, use upstream installation instructions, preserve permissions, and compare completed work with unchanged acceptance tests. Do not disable sandboxing or bypass quota limits to make an optimization work.
+Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided; a clean integrated install and portable pinned configurations are not yet certified.
 
 ## Roadmap
 
 - [x] Historical audit and G1–G5 observational measurements
 - [x] Report unsuccessful experiments as well as positive results
+- [x] Publish component catalog, upstream attribution and staged adoption guidance
+- [ ] Validate clean installations and pin a reproducible integrated configuration
 - [ ] Validate G5.1 hibernation alongside role-based routing
 - [ ] Publish sanitized audit tooling and configuration examples
 - [ ] Establish vanilla and controlled equivalent-work benchmarks
