@@ -28,6 +28,8 @@ Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/gett
 
 **Configure your stack:** explore the [configuration library](configurations/README.md) for opt-in policies, model-routing examples, hook merge guidance and historical configuration diffs. The custom quota controller and modified Long Jobs launcher are not yet shipped; do not enable dependent policies until validated.
 
+**Measure your own workflow:** use the [offline measurement toolkit](tools/README.md) to audit Codex transcripts, include worker consumption, find historical baseline candidates and diagnose polling regressions. No extra model calls or dependencies are required; review local output before sharing.
+
 ## Toolbox & credits
 
 AgentLean builds on independent projects. Their authors deserve credit for the underlying tools; AgentLean investigates how to combine and evaluate them.
@@ -132,7 +134,8 @@ The diagram describes the intended architecture, not a claim that every branch w
 - [x] Publish component catalog, upstream attribution and staged adoption guidance
 - [ ] Validate clean installations and pin a reproducible integrated configuration
 - [ ] Validate G5.1 hibernation alongside role-based routing
-- [ ] Publish sanitized audit tooling and configuration examples
+- [x] Publish configuration examples and offline audit tooling
+- [ ] Re-run portable audit tools against historical production logs and expand parser coverage
 - [ ] Establish vanilla and controlled equivalent-work benchmarks
 - [ ] Measure combined cached, uncached, output and quota consumption
 - [ ] Evaluate additional harnesses and safe native worker completion
