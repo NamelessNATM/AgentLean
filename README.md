@@ -8,7 +8,7 @@
 
 **An open, evidence-driven approach to AI agent efficiency.**
 
-[Results](#results) · [Architecture](#architecture) · [Toolbox](#toolbox--credits) · [Methodology](benchmarks/methodology.md) · [Roadmap](#roadmap)
+[Why AgentLean?](#why-agentlean) · [Getting Started](#getting-started) · [Results](#results) · [Architecture](#architecture) · [Toolbox](#toolbox--credits) · [Methodology](benchmarks/methodology.md) · [Roadmap](#roadmap)
 
 </div>
 
@@ -21,6 +21,10 @@ AI agents spend inference not only on solving problems but also on discovering c
 **The objective is to maximize correct, verified productive work per unit of inference — not simply minimize tokens.**
 
 AgentLean is a living research and integration project. It combines existing open-source tools, evaluates their interactions and records both successes and failures. Codex is our first evaluated harness; the principles are intended to apply to other agents, too.
+
+## Getting Started
+
+Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided; a clean integrated install and portable pinned configurations are not yet certified.
 
 ## Results
 
@@ -118,10 +122,6 @@ AgentLean builds on independent projects. Their authors deserve credit for the u
 [Full credits and license inventory](CREDITS.md) · [Compatibility matrix](docs/compatibility.md)
 
 Upstream license terms differ; AgentLean's MIT license covers its original material only. Exact historical dependency pins and the local quota-aware Long Jobs modification still need publication.
-
-## Getting started
-
-Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided; a clean integrated install and portable pinned configurations are not yet certified.
 
 ## Roadmap
 
