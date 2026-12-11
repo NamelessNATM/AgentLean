@@ -1,0 +1,6 @@
+generation,change,owner_inference_records,owner_cumulative_input,mean_owner_input,scope,status
+G1,Initial stack,397,65382029,164690,session,observed
+G2,Context optimization,546,68873596,126142,session,observed
+G3,Hibernation,215,25595372,119048,partial production window,observed
+G4,Forced batching,546,69315986,126952,session,rolled back
+G5,Model routing,382,36913691,96633,owner session,observed
