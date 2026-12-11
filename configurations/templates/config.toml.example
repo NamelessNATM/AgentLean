@@ -1,0 +1,28 @@
+# Review against your exact Codex version; merge individual keys, never replace config.toml.
+# Historical main model was gpt-6.1-terra, high effort; choose a model you actually have access to.
+# model = "SELECT_A_SUPPORTED_MODEL"
+# model_reasoning_effort = "high"
+# Only if appropriate for your model/context budget:
+# model_auto_compact_token_limit = 200000
+# model_provider = "headroom" # only after installing/validating the actual provider
+
+# Historical routing settings (version-specific, not universally supported).
+# [agents]
+# enabled = true
+# max_concurrent_threads_per_session = 3
+# default_subagent_model = "SELECT_A_SUPPORTED_WORKER_MODEL"
+# default_subagent_reasoning_effort = "high"
+
+# [features]
+# hooks = true
+# [features.multi_agent_v2]
+# enabled = true
+# wait_agent_enabled = true
+# min_wait_timeout_ms = 300000
+# default_wait_timeout_ms = 900000
+# max_wait_timeout_ms = 3600000
+
+# Preserve your existing permissions. Experimental wake_on_agent_messages was NOT enabled.
+# [mcp_servers.context-mode]
+# default_tools_approval_mode = "prompt"
+# Do not add incomplete MCP/provider definitions: follow component guide for executable and arguments.

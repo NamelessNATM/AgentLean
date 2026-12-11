@@ -24,7 +24,9 @@ AgentLean is a living research and integration project. It combines existing ope
 
 ## Getting Started
 
-Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided; a clean integrated install and portable pinned configurations are not yet certified.
+Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided. A clean integrated install is not yet certified.
+
+**Configure your stack:** explore the [configuration library](configurations/README.md) for opt-in policies, model-routing examples, hook merge guidance and historical configuration diffs. The custom quota controller and modified Long Jobs launcher are not yet shipped; do not enable dependent policies until validated.
 
 ## Toolbox & credits
 

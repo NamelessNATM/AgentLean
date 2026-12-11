@@ -1,0 +1,45 @@
+--- G2-candidate
++++ G3-candidate
+@@ -424,3 +424,42 @@
+ verified deliverable, not individual tool statistics.
+ 
+ <!-- END CONTEXT OPTIMIZATION POLICY -->
++
++
++<!-- BEGIN QUOTA HIBERNATION -->
++
++## Quota-aware event-driven execution
++
++The validated launcher is:
++
++~/.local/bin/codex-long-jobs-quota
++
++Use it for suitable long-running, noninteractive
++builds, tests, simulations, benchmarks and evaluations.
++
++- Quota governance remains the first admission gate.
++- Require PROCEED or CAUTION and forecast ADMIT.
++- Prefer normal execution for short commands.
++- Use the validated Flatpak host bridge where needed.
++- Preserve the exact owner thread ID and working directory.
++- Preserve existing permissions and authorization.
++- Launch using:
++  codex-long-jobs-quota start NAME -- COMMAND ARGS
++- Verify durable registration once.
++- Record the job identity and evidence paths.
++- Perform independent authorized work if useful.
++- Otherwise end the inference turn.
++- Never repeatedly poll a detached job.
++- Allow completion delivery to resume the thread.
++- Recheck quota immediately after resumption.
++- Verify persisted exit status and execution evidence.
++- Never treat notification delivery as test success.
++- Never bypass quota deferral using upstream delivery.
++- Never duplicate jobs or uncertain notifications.
++- Do not automatically resume cancelled work.
++- Preserve all engineering and acceptance requirements.
++
++Quota-deferred delivery currently requires explicit
++local recovery. Do not assume automatic reset recovery.
++
++<!-- END QUOTA HIBERNATION -->

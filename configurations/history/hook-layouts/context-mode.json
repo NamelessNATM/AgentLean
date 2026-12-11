@@ -1,0 +1,131 @@
+{
+  "SessionStart": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Headroom"
+          ],
+          "type": "command",
+          "timeout": 60
+        }
+      ]
+    },
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Ponytail"
+          ],
+          "type": "command",
+          "timeout": 15
+        }
+      ]
+    },
+    {
+      "has_matcher": false,
+      "hooks": [
+        {
+          "component_markers": [
+            "Context Mode"
+          ],
+          "type": "command",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Headroom"
+          ],
+          "type": "command",
+          "timeout": 60
+        }
+      ]
+    },
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "RTK"
+          ],
+          "type": "command"
+        }
+      ]
+    },
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Context Mode"
+          ],
+          "type": "command",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "SubagentStart": [
+    {
+      "has_matcher": false,
+      "hooks": [
+        {
+          "component_markers": [
+            "Ponytail"
+          ],
+          "type": "command",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "has_matcher": false,
+      "hooks": [
+        {
+          "component_markers": [
+            "Ponytail"
+          ],
+          "type": "command",
+          "timeout": 15
+        }
+      ]
+    },
+    {
+      "has_matcher": false,
+      "hooks": [
+        {
+          "component_markers": [
+            "Context Mode"
+          ],
+          "type": "command",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Context Mode"
+          ],
+          "type": "command",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}

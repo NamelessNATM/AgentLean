@@ -1,0 +1,29 @@
+--- G5-before-wait
++++ G5-candidate
+@@ -89,7 +89,8 @@
+ Maximum three concurrent workers.
+ 
+ Use clean-context spawning where supported.
+-Select fork_turns="none" when that option is exposed.
++For V2, select fork_turns="none".
++For V1, select fork_context=false.
+ Do not assume context isolation if it cannot be verified.
+ 
+ Supply only the necessary task-specific context:
+@@ -142,9 +143,14 @@
+ Perform independent authorized implementation work
+ while workers execute, where useful and safe.
+ 
+-Avoid repeated short-interval polling. If native
+-completion waiting is required, use supported waiting
+-mechanisms without unnecessary status requests.
++When waiting for native workers, prefer a blocking
++wait_agent call with a supported long timeout.
++For V2, prefer timeout_ms=900000.
++Do not repeatedly request worker status.
++A mailbox event or timeout is not proof of completion.
++Recheck quota immediately after waiting returns,
++before continuing substantive work.
++Preserve all existing quota and interruption rules.
+ 
+ ### Sol: escalation only

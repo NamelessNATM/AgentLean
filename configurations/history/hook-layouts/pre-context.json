@@ -1,0 +1,70 @@
+{
+  "SessionStart": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Headroom"
+          ],
+          "type": "command",
+          "timeout": 60
+        }
+      ]
+    },
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Ponytail"
+          ],
+          "type": "command",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Headroom"
+          ],
+          "type": "command",
+          "timeout": 60
+        }
+      ]
+    }
+  ],
+  "SubagentStart": [
+    {
+      "has_matcher": false,
+      "hooks": [
+        {
+          "component_markers": [
+            "Ponytail"
+          ],
+          "type": "command",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "has_matcher": false,
+      "hooks": [
+        {
+          "component_markers": [
+            "Ponytail"
+          ],
+          "type": "command",
+          "timeout": 15
+        }
+      ]
+    }
+  ]
+}

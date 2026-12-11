@@ -1,0 +1,30 @@
+{
+  "SessionStart": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Headroom"
+          ],
+          "type": "command",
+          "timeout": 60
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "has_matcher": true,
+      "hooks": [
+        {
+          "component_markers": [
+            "Headroom"
+          ],
+          "type": "command",
+          "timeout": 60
+        }
+      ]
+    }
+  ]
+}

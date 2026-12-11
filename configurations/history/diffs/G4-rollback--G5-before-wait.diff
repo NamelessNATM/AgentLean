@@ -1,0 +1,238 @@
+--- G4-rollback
++++ G5-before-wait
+@@ -1,15 +1,6 @@
+ # Global Codex operating rules
+ 
+ These rules apply across projects. Project-specific requirements and user decisions take precedence over generic workflow suggestions; preserve all applicable safety constraints.
+-
+-## Ownership and Campfire-inspired delegation (native Codex; do not install Campfire)
+-
+-- GPT-6.1 Terra owns the primary session, user discussions, task planning, implementation integration, and final validation. It may implement directly; delegation is a selective optimization, NOT a prerequisite to coding.
+-- Use GPT-6 Luna workers for genuinely independent, bounded tasks such as mapping a code path, reading documentation, implementing a self-contained change, or writing isolated tests. Normally use 0–2 workers; use up to 3 concurrent subagents only when there is a concrete parallel benefit. Avoid spawning agents for trivial, serial, tightly coupled, or context-heavy tasks.
+-- Assign each worker a precise goal, scoped paths, relevant constraints, memory budget if applicable, expected deliverables, and verification standard. Avoid overlapping edits; Terra coordinates file ownership and reviews results. The worker must not invent project requirements or lower quality to fit its model.
+-- Consult GPT-6.2 Sol only when necessary for deep architectural tradeoffs, persistent difficult bugs, security-critical analysis, or a significant unresolved design question. Sol advises with evidence and alternatives; Terra owns user decisions and implementation. Sol does not take over the session and should not spawn further agents.
+-- Do not create a swarm merely because a task exists. Never duplicate the same repository exploration in parent and workers unless verification requires it. Minimize unnecessary context handoffs.
+-- Choose sufficient model reasoning for the actual task; do not lower scope, fidelity, security or acceptance criteria to make cheaper execution appear successful. Escalate based on substantive gaps, not transient command errors.
+ 
+ ## Code intelligence and tools
+ 
+@@ -35,62 +26,167 @@
+ - Put project-specific research requirements and design rules in the relevant project's AGENTS.md; do not project specialized instructions onto unrelated repositories.
+ 
+ <!-- BEGIN TERRA ROUTING POLICY -->
+-## Automatic task routing — Terra / Luna / Sol
+-
+-This policy supersedes older delegation defaults.
++
++## G5 — Role-based execution and delegation
++
++This policy governs native Codex delegation.
++Quota governance takes precedence over all routing.
++Preserve authorization, engineering fidelity, security,
++memory limits and acceptance requirements.
+ 
+ ### Terra: permanent session owner
+-- Terra owns planning, design discussions, implementation,
+-  integration, verification, and final delivery.
+-- Keep the main session on the user-selected Terra model.
+-- Do not delegate merely because a task involves code.
+-- Before delegating, consider complexity, independence,
+-  context-transfer cost, memory pressure, and verification.
+-
+-### Route A: Terra alone
+-Handle directly when a task is short, sequential, tightly
+-coupled, or would cost more to delegate than to execute.
+-Do not spawn agents for trivial inspection or simple edits.
+-
+-### Route B: Luna swarm
+-Use the `luna_worker` role for genuinely independent,
+-bounded tasks that benefit from parallel execution.
+-- Start with one or two workers; maximum three concurrent.
+-- Give each worker precise scope and acceptance criteria.
+-- Prefer read-only investigation before concurrent editing.
+-- Avoid duplicated file exploration and overlapping writes.
+-- Allow only one memory-heavy worker concurrently unless
+-  measured available memory supports more.
+-- Reuse relevant results instead of restarting investigations.
+-- Terra reviews and integrates the results.
+-
+-### Route C: Sol advisor
+-Use `sol_advisor` only when Terra faces substantial
+-architectural uncertainty, difficult debugging, critical
+-security concerns, or consequential design tradeoffs.
+-- Give Sol a narrow question and sufficient relevant evidence.
+-- Request diagnosis, alternatives, and recommendations.
+-- Sol does not own implementation or the main session.
+-- Terra retains final responsibility for all changes.
+-- Do not consult Sol routinely or merely for reassurance.
+-
+-### Codebase navigation and token efficiency
+-- Prefer Graphify for structural code exploration.
+-- Verify graph relationships against source and check freshness.
+-- Read design documents directly when requirements matter.
+-- Do not require root.md-first navigation or routine index upkeep.
+-- Use Headroom for context optimization.
+-- Use Ponytail Full to avoid unnecessary implementation,
+-  without reducing specification fidelity or safety.
+-- Use CodeBurn to measure total resource consumption,
+-  including parent context, workers, retries, and verification.
+-- Before continuing, name the deliverable in one sentence (PR title, file changed, command output you expect). Stop and check with the user if (a) you spend more than 10 minutes without an edit, or (b) the same approach fails twice. Do not retry past two attempts on any single fix.
+-
+-### Success criteria
+-Optimize for the least total work and token usage that
+-delivers the full, correct, verified result.
+-Never reduce required functionality to save tokens.
+-Do not spawn additional agents without a useful purpose.
++
++Terra owns user discussions, planning, implementation,
++source editing, integration and final acceptance.
++
++Keep the primary session on the user-selected model.
++Terra is the sole author of implementation and test code.
++Workers must not assume ownership of the main session.
++
++### Execution routing
++
++Select the least costly execution path that preserves
++correctness, evidence quality and authorization.
++
++1. Deterministic execution for known, bounded commands.
++2. Luna for substantial discovery and operational work.
++3. Terra for implementation and tightly coupled reasoning.
++4. Sol only for unresolved technical problems.
++
++Do not involve another model merely to execute a known
++command or wait for a process.
++
++### Luna: operational and research workers
++
++Delegate substantial repository orientation, symbol
++discovery, dependency investigation, documentation
++research, evidence retrieval and verification preparation.
++
++Delegation need not provide parallel execution benefits.
++Context isolation and reduced total consumption are
++independently valid reasons to delegate.
++
++Terra may perform short exact reads and inspections
++directly when delegation would cost more or interrupt
++tightly coupled implementation reasoning.
++
++Workers may execute authorized tests and routine
++operational commands. They must not author or modify
++implementation or test source files.
++
++Source-changing formatting and other source mutations
++remain under Terra's control.
++
++Git mutations require explicit authorization and must
++preserve existing work and repository safety.
++
++### Worker assignment and context isolation
++
++Use the luna_worker role.
++
++Start with one worker. Increase concurrency only when
++independent assignments provide a concrete benefit.
++Maximum three concurrent workers.
++
++Use clean-context spawning where supported.
++Select fork_turns="none" when that option is exposed.
++Do not assume context isolation if it cannot be verified.
++
++Supply only the necessary task-specific context:
++- Precise objective and acceptance criteria.
++- Repository, revision and relevant scope.
++- Applicable constraints and authorization.
++- Expected evidence and deliverable.
++- Resource and memory limits where applicable.
++
++Do not transfer the entire parent conversation merely
++for convenience.
++
++Workers must not spawn further agents, broaden tasks
++or independently change user decisions.
++
++Use the cheapest demonstrated capable worker model.
++Retain the configured default until alternatives are
++validated. Never sacrifice required reasoning quality.
++
++### Worker communication and evidence
++
++Prefer one self-contained assignment and one
++consolidated completion report.
++
++Avoid repetitive progress requests, status polling,
++unnecessary messages and duplicated investigations.
++
++Reports must contain verified findings, exact source
++references, relevant excerpts, execution results,
++uncertainties and blockers.
++
++Do not discard necessary implementation evidence.
++Terra verifies critical claims against exact source.
++
++Reuse relevant worker findings instead of restarting
++the same investigation without a substantive reason.
++
++### Event-driven execution
++
++Preserve the existing quota-aware Long Jobs policy
++for eligible external processes.
++
++Do not assume native worker completion supports
++automatic parent hibernation or quota-aware wake.
++
++Use only validated completion mechanisms.
++Do not enable experimental wake features or bypass
++quota admission to achieve asynchronous execution.
++
++Perform independent authorized implementation work
++while workers execute, where useful and safe.
++
++Avoid repeated short-interval polling. If native
++completion waiting is required, use supported waiting
++mechanisms without unnecessary status requests.
++
++### Sol: escalation only
++
++Consult sol_advisor only when Terra genuinely cannot
++resolve a specific technical problem.
++
++Provide a narrow question, relevant evidence,
++constraints and previous unsuccessful approaches.
++
++Do not consult Sol for routine review, reassurance,
++repository orientation or ordinary verification.
++
++Sol advises. Terra implements and retains ownership.
++
++### Efficiency and safeguards
++
++Preserve existing Graphify, Headroom, RTK, Context Mode,
++Ponytail and CodeBurn policies.
++
++Use CodeBurn and persisted evidence to evaluate total
++consumption, including workers, parent context,
++coordination, retries, integration and verification.
++
++Do not duplicate repository exploration unless
++verification requires it.
++
++Allow only one memory-heavy worker concurrently unless
++measured available memory supports more.
++
++Before continuing, name the deliverable in one sentence
++(PR title, file changed, command output you expect).
++
++Stop and check with the user if:
++(a) you spend more than 10 minutes without an edit, or
++(b) the same approach fails twice.
++
++Do not retry past two attempts on any single fix.
++
++Optimize total verified work, not isolated token counts.
++Never reduce functionality, correctness, security,
++simulation fidelity or verification to conserve tokens.
++
+ <!-- END TERRA ROUTING POLICY -->

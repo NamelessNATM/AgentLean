@@ -1,0 +1,35 @@
+--- G5-candidate
++++ G5.1-current
+@@ -536,8 +536,30 @@
+ 
+ ~/.local/bin/codex-long-jobs-quota
+ 
+-Use it for suitable long-running, noninteractive
+-builds, tests, simulations, benchmarks and evaluations.
++Before executing any verification pipeline,
++determine its expected total duration.
++
++Use quota-aware Long Jobs for authorized noninteractive
++operations expected to take 20 seconds or longer.
++
++Cargo builds and tests of unknown duration default to
++Long Jobs unless prior evidence establishes short execution.
++
++Sequential pipelines combining Cargo tests, builds,
++formatting and Git inspection remain eligible for
++hibernation. Assess the entire pipeline duration.
++
++Preserve command ordering, exit statuses, failure
++semantics, permissions and verification requirements.
++
++Do not split long pipelines to avoid hibernation.
++Do not substitute ordinary execution when quota
++admission or supervised registration is denied.
++
++Use normal execution for genuinely short commands.
++If a synchronous command unexpectedly runs long,
++do not duplicate it. Collect its result using an
++appropriate supported wait and adjust future routing.
+ 
+ - Quota governance remains the first admission gate.
+ - Require PROCEED or CAUTION and forecast ADMIT.

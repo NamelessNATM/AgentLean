@@ -1,0 +1,32 @@
+{
+  "root": {
+    "model": "gpt-6.1-terra",
+    "model_reasoning_effort": "high",
+    "model_provider": "headroom"
+  },
+  "agents": {
+    "enabled": true,
+    "max_concurrent_threads_per_session": 3,
+    "default_subagent_model": "gpt-6-luna",
+    "default_subagent_reasoning_effort": "high"
+  },
+  "features": {
+    "hooks": true
+  },
+  "providers": {
+    "headroom": {
+      "requires_openai_auth": true,
+      "base_url": "http://127.0.0.1:8787/v1"
+    }
+  },
+  "other_provider_count": 0,
+  "known_mcp_servers": {
+    "node_repl": {
+      "startup_timeout_sec": 120.0
+    },
+    "graphify_project": {},
+    "headroom": {},
+    "codeburn": {}
+  },
+  "other_mcp_server_count": 0
+}

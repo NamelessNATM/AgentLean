@@ -1,0 +1,44 @@
+--- G4-rejected
++++ G4-rollback
+@@ -465,40 +465,4 @@
+ <!-- END QUOTA HIBERNATION -->
+ 
+ 
+-<!-- BEGIN INFERENCE BATCHING -->
+-
+-## Inference round-trip efficiency
+-
+-Minimize unnecessary model re-entry without reducing
+-reasoning quality, verification or task coverage.
+-
+-- Before issuing tools, identify the independent
+-  read-only operations already known to be necessary.
+-- In Code Mode, group these into one exec using
+-  Promise.allSettled where supported.
+-- Prefer bounded batches of 2-5 independent operations.
+-- Inspect every nested result, including exit status,
+-  rejection, missing output and truncation.
+-- Account for the outer exec's combined output budget.
+-- Consolidate known adjacent source ranges.
+-- Batch independent symbol searches, source reads,
+-  Git inspections and exact evidence retrieval.
+-- Do not retrieve speculative or irrelevant information.
+-- Preserve adaptive searches where subsequent queries
+-  depend on earlier results.
+-- Keep mutations, approval-sensitive operations,
+-  conflicting operations and decision boundaries ordered.
+-- Never execute concurrent builds against shared state
+-  unless explicitly established as safe.
+-- Combine already-authorized deterministic verification
+-  steps only when their ordering and failure semantics
+-  are preserved.
+-- Never mask an earlier command failure with the exit
+-  status of a later command.
+-- Preserve every required quota admission boundary.
+-- Continue using quota-aware hibernation for suitable
+-  long-running noninteractive operations.
+-- Do not bypass quota denial through ordinary execution.
+-- Never sacrifice verification fidelity to save tokens.
+-
+-<!-- END INFERENCE BATCHING -->
++
