@@ -3,6 +3,8 @@
 <img src="assets/banner.svg" alt="AgentLean — More useful work. Less inference." width="100%">
 
 [![Status](https://img.shields.io/badge/status-experimental-F5BC71?style=flat-square)](benchmarks/methodology.md)
+[![Offline CI](https://github.com/NamelessNATM/AgentLean/actions/workflows/ci.yml/badge.svg)](https://github.com/NamelessNATM/AgentLean/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0%20experimental-64748b?style=flat-square)](CHANGELOG.md)
 [![First harness](https://img.shields.io/badge/first%20harness-Codex-60A5FA?style=flat-square)](https://github.com/openai/codex)
 [![License](https://img.shields.io/badge/license-MIT-4DE1B6?style=flat-square)](LICENSE)
 
@@ -20,7 +22,7 @@ AI agents spend inference not only on solving problems but also on discovering c
 
 **The objective is to maximize correct, verified productive work per unit of inference — not simply minimize tokens.**
 
-AgentLean is a living research and integration project. It combines existing open-source tools, evaluates their interactions and records both successes and failures. Codex is our first evaluated harness; the principles are intended to apply to other agents, too.
+AgentLean is a living research and integration project. It combines existing independently maintained tools, evaluates their interactions and records both successes and failures. Codex is our first evaluated harness; the principles are intended to apply to other agents, too.
 
 ## Getting Started
 
@@ -141,6 +143,7 @@ The diagram describes the intended architecture, not a claim that every branch w
 - [ ] Validate G5.1 hibernation alongside role-based routing
 - [x] Publish configuration examples and offline audit tooling
 - [x] Publish recovered quota controller and quota-aware Long Jobs patch
+- [x] Add offline CI, contribution templates and release preparation
 - [ ] Validate a fresh patched checkout, full upstream suite and local installation
 - [ ] Re-run portable audit tools against historical production logs and expand parser coverage
 - [ ] Establish vanilla and controlled equivalent-work benchmarks
@@ -149,6 +152,8 @@ The diagram describes the intended architecture, not a claim that every branch w
 - [ ] Evaluate output relevance beyond exact deduplication
 
 ## Contributing
+
+Read the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md) and [changelog](CHANGELOG.md). The [release checklist](docs/release-checklist.md) separates offline checks from outstanding live validation.
 
 Regressions are as valuable as successful results. Include harness and tool versions, baseline configuration, task scope, all model usage, verification outcomes and limitations. Never share credentials, private transcripts or proprietary source.
 

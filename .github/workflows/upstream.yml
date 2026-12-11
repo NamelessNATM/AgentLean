@@ -1,0 +1,53 @@
+name: Pinned upstream validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patched-long-jobs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13'
+      - name: Verify and test exact upstream revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d)"
+          trap 'rm -rf -- "$root"' EXIT
+          export HOME="$root/home"
+          mkdir -m 700 "$HOME"
+          unset CODEX_HOME CODEX_THREAD_ID OPENAI_API_KEY ANTHROPIC_API_KEY
+          base=4a31fa2982f6724fdf4b00b651c610e08278cd2b
+          git init -q "$root/long-jobs"
+          git -C "$root/long-jobs" fetch --no-tags --depth 1 https://github.com/zycdev/codex-long-jobs.git "$base"
+          git -C "$root/long-jobs" checkout --detach FETCH_HEAD
+          test "$(git -C "$root/long-jobs" rev-parse HEAD)" = "$base"
+          patch="$GITHUB_WORKSPACE/integrations/quota-aware-long-jobs/patches/quota-aware-v0.5.0.patch"
+          git -C "$root/long-jobs" apply --check "$patch"
+          git -C "$root/long-jobs" apply "$patch"
+          python -B - "$root/long-jobs" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          data = json.loads(Path('integrations/provenance.json').read_text())
+          prefix = 'long-jobs/worktree/'
+          expected = {k[len(prefix):]: v for k,v in data['recovered_sha256'].items() if k.startswith(prefix)}
+          if len(expected) != 4:
+              raise SystemExit('Unexpected recovered source count')
+          for name, digest in expected.items():
+              if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
+                  raise SystemExit(f'Patched source mismatch: {name}')
+          print('Four patched source hashes verified')
+          PY
+          cd "$root/long-jobs"
+          python -B -m unittest discover -s tests -p test_quota_queue.py -v
+          bash scripts/smoke_test.sh
