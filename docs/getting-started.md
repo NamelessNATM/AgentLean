@@ -18,6 +18,8 @@ Choose a genuine task with a starting revision, written requirements, bounded sc
 
 ## 3. Adopt one change at a time
 
+The [optional modular installer](../installer/README.md) can preview and manage AgentLean-owned files and policy blocks with private backups and component rollback. It does not install external packages or change providers or hooks. Follow the manual guides below for upstream prerequisites and live verification.
+
 | Step | Action | Verify before continuing |
 | --- | --- | --- |
 | A | [Measure](components/codeburn.md) | Usage counters reconcile with logs |

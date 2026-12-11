@@ -26,6 +26,8 @@ AgentLean is a living research and integration project. It combines existing ope
 
 Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/getting-started.md). Introduce one component at a time, preserve backups, and keep the same acceptance criteria. Upstream-documented installation entry points and rollback guidance are provided. A clean integrated install is not yet certified.
 
+**Optional modular installer:** [Select components, preview changes and manage rollback](installer/README.md). Start with `python3 installer/agentlean.py list`. The experimental installer manages AgentLean-owned files and policy blocks; upstream tools, provider configuration and hooks remain separately reviewed.
+
 **Configure your stack:** explore the [configuration library](configurations/README.md) for opt-in policies, model-routing examples, hook merge guidance and historical configuration diffs. Enable only the policies for components you have installed and verified.
 
 **Measure your own workflow:** use the [offline measurement toolkit](tools/README.md) to audit Codex transcripts, include worker consumption, find historical baseline candidates and diagnose polling regressions. No extra model calls or dependencies are required; review local output before sharing.
@@ -134,6 +136,7 @@ The diagram describes the intended architecture, not a claim that every branch w
 - [x] Historical audit and G1–G5 observational measurements
 - [x] Report unsuccessful experiments as well as positive results
 - [x] Publish component catalog, upstream attribution and staged adoption guidance
+- [x] Publish an experimental modular installer with private backups and rollback
 - [ ] Validate clean installations and pin a reproducible integrated configuration
 - [ ] Validate G5.1 hibernation alongside role-based routing
 - [x] Publish configuration examples and offline audit tooling
