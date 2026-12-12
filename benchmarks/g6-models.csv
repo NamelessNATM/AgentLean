@@ -1,0 +1,4 @@
+generation,role,records,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,outer_calls,poll_tagged_calls,supervisor_tagged_calls,source_edit_tagged_calls
+G6(a),Terra,218,18949816,18707072,54273,12832,208,12,20,19
+G6(a),Luna,72,3179736,2873344,21274,6281,69,0,0,0
+G6(a.1),Terra,449,52386229,51900288,158850,48872,444,9,4,72

@@ -1,0 +1,45 @@
+def verified_start(name: str, original: dict[str, Any], supervisor_pid: int,
+                   *, timeout: float = 5.0) -> tuple[str, str, str]:
+    """Observe this registration only; never mutate, cancel, retry or deliver."""
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            record = read_job(name)
+            delivery = record.get("delivery")
+            expected = original["delivery"]
+            if (record.get("owner_thread_id") != original["owner_thread_id"]
+                    or record.get("created_at") != original["created_at"]
+                    or record.get("command") != original["command"]
+                    or record.get("cwd") != original["cwd"]
+                    or record.get("supervisor_spawn_pid") != supervisor_pid
+                    or not isinstance(delivery, dict)
+                    or delivery.get("token") != expected["token"]
+                    or delivery.get("mode") != "queue"
+                    or delivery.get("quota_guarded") is not True):
+                return "unconfirmed", "unknown", "identity-or-delivery-mismatch"
+            status = record.get("status")
+            if status in TERMINAL_STATUSES:
+                if not record.get("completed_at"):
+                    return "unconfirmed", "unknown", "invalid-terminal-state"
+                return "terminal", status, "durable-terminal-observed"
+            if status not in {"queued", "starting", "running"}:
+                return "unconfirmed", "unknown", "unknown-state"
+            if status == "running":
+                child = record.get("child_identity")
+                supervisor = record.get("supervisor_identity")
+                if (isinstance(child, dict) and isinstance(supervisor, dict)
+                        and child.get("pid") == record.get("child_pid")
+                        and supervisor.get("pid") == supervisor_pid
+                        and identity_alive(child) and identity_alive(supervisor)):
+                    return "running", status, "child-and-supervisor-observed"
+            # A short-lived child may exit before inspection. Wait for terminal state,
+            # not a stale running snapshot. Never spawn another child.
+        except (JobError, OSError, ValueError, TypeError, KeyError, AttributeError,
+                subprocess.SubprocessError):
+            return "unconfirmed", "unknown", "state-unreadable-or-invalid"
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return "unconfirmed", str(status), "startup-deadline"
+        time.sleep(min(0.05, remaining))
+
+

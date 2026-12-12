@@ -1,0 +1,25 @@
+def startup_child_alive(child: dict[str, Any], group: Any) -> bool:
+    """Read-only Linux startup observation, tolerant of exec in the child."""
+    if not sys.platform.startswith("linux"):
+        return identity_alive(child)
+    try:
+        if not isinstance(group, dict) or not isinstance(group.get("leader"), dict):
+            return False
+        pid = child["pid"]
+        if type(pid) is not int or pid <= 0:
+            return False
+        leader = group["leader"]
+        start = child["start"]
+        # Popen(start_new_session=True) makes this child its own group/session leader.
+        if (not isinstance(start, str) or not start.isdecimal()
+                or leader.get("pid") != pid or leader.get("start") != start
+                or group.get("pgid") != pid or group.get("session") != pid):
+            return False
+        fields = linux_proc_stat_fields(pid)
+        return (fields[0] not in {"Z", "X", "x"}
+                and fields[19] == start
+                and int(fields[2]) == pid and int(fields[3]) == pid)
+    except (OSError, JobError, ValueError, TypeError, KeyError, IndexError):
+        return False
+
+

@@ -4,7 +4,7 @@
 
 [![Status](https://img.shields.io/badge/status-experimental-F5BC71?style=flat-square)](benchmarks/methodology.md)
 [![Offline CI](https://github.com/NamelessNATM/AgentLean/actions/workflows/ci.yml/badge.svg)](https://github.com/NamelessNATM/AgentLean/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.1%20experimental-64748b?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.2%20experimental-64748b?style=flat-square)](CHANGELOG.md)
 [![First harness](https://img.shields.io/badge/first%20harness-Codex-60A5FA?style=flat-square)](https://github.com/openai/codex)
 [![License](https://img.shields.io/badge/license-MIT-4DE1B6?style=flat-square)](LICENSE)
 
@@ -34,7 +34,7 @@ Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/gett
 
 **Measure your own workflow:** use the [offline measurement toolkit](tools/README.md) to audit Codex transcripts, include worker consumption, find historical baseline candidates and diagnose polling regressions. No extra model calls or dependencies are required; review local output before sharing.
 
-**Schedule work safely:** review the [quota-aware execution integration](integrations/README.md), including the original controller, pinned Long Jobs patch, offline tests and manual setup. Live compatibility remains pending; see the [G5.1 production observation](benchmarks/g5.1.md).
+**Schedule work safely:** review the [quota-aware execution integration](integrations/README.md), including the original controller, pinned Long Jobs patch, offline tests and manual setup. See the [G5.1 production observation](benchmarks/g5.1.md) and [optional G6 experiments](integrations/quota-aware-long-jobs/experiments/README.md); clean-install and broad live compatibility remain pending.
 
 ## Toolbox & credits
 
@@ -67,7 +67,7 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 
 *Historical audit snapshot, December 12, 2026. Includes multiple workloads and models.*
 
-<img src="assets/context.svg" alt="Average owner input across generations G1–G5.1: 164690, 126142, 119048, 126952, 96633, 105704 tokens" width="100%">
+<img src="assets/context.svg" alt="Average owner input across generations G1–G6(a.1): 164690, 126142, 119048, 126952, 96633, 105704, 86926, 116673 tokens" width="100%">
 
 | Generation | Main change | Mean owner input | Context ratio vs G1 |
 | :--- | :--- | ---: | ---: |
@@ -77,6 +77,8 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 | G4 | Forced batching — rolled back | 126,952 | 1.297× |
 | G5 | Role-based native delegation | 96,633 | 1.704× |
 | G5.1 | Explicit long-job routing | 105,704 | 1.558× |
+| G6(a) | Verified start — rejected | 86,926 | 1.895× |
+| G6(a.1) | Exec-tolerant startup — provisional | 116,673 | 1.412× |
 
 **G5 recorded 41.3% lower mean owner input than G1.** Its Luna workers averaged 65,196 input tokens per inference versus 125,773 historically (48.2% lower). No source edits were detected in the two Luna workers.
 
@@ -85,7 +87,7 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 
 ### Not every optimization works
 
-<img src="assets/polling.svg" alt="Polling frequency across G2–G5.1: 28.23%, 4.93%, 30.15%, 25.33%, 0.41%" width="100%">
+<img src="assets/polling.svg" alt="Polling frequency across G2–G6(a.1): 28.23%, 4.93%, 30.15%, 25.33%, 0.41%, 5.77%, 2.03%" width="100%">
 
 G3 demonstrated eight verified idle intervals totaling 664 seconds without parent inference or polling during those intervals. G4's added batching policy coincided with a regression and was rolled back. G5 still recorded 95 owner polls, of which 72 concerned 15 longer verification pipelines. No Long Jobs invocation was detected in G5.
 
@@ -94,6 +96,14 @@ G5.1 explicitly routes eligible long pipelines through the supervisor. In one pr
 <img src="assets/hibernation.svg" alt="G5.1: 2946.064 of 3277 summed job seconds followed the last recorded owner inference observation" width="100%">
 
 89.90% of summed job duration was after the final recorded owner inference observation. This is not deduplicated wall-clock time or proof of zero in-flight requests. See the [G5.1 report and anonymized data](benchmarks/g5.1.md). Native blocking waits and quota-safe automatic native waking remain unverified.
+
+### Verified startup: failed first attempt, corrected follow-up
+
+G6(a) attempted to replace model-driven startup status checks with a deterministic local receipt. All three registered launches timed out at verification despite running successfully. G6(a.1) corrects child identity handling across executable replacement (e.g. `prlimit`). In the follow-up session, **3/3 verified running receipts and zero directly detected status commands** were observed. Median first in-job observation offset fell from 5.500 to 0.484 seconds. Mean owner input nevertheless rose to 116,673, with no linked workers; long-idle hibernation remains unverified. The samples are small and workloads differ.
+
+<img src="assets/startup.svg" alt="Median first in-job inference observation offset: G6(a) 5.500 seconds, G6(a.1) 0.484 seconds" width="100%">
+
+[Production report and anonymous datasets](benchmarks/g6-startup.md) · [Optional exact-base experiments and rollback](integrations/quota-aware-long-jobs/experiments/README.md). The default installer and original pinned patch are unchanged. G6(a.1) is provisionally retained for startup only, not a whole-stack efficiency acceptance.
 
 ### Why delegate discovery?
 
@@ -140,13 +150,15 @@ The diagram describes the intended architecture, not a claim that every branch w
 
 ## Roadmap
 
-- [x] Historical audit and G1–G5.1 observational measurements
+- [x] Historical audit and G1–G6(a.1) observational measurements
 - [x] Report unsuccessful experiments as well as positive results
 - [x] Publish component catalog, upstream attribution and staged adoption guidance
 - [x] Publish an experimental modular installer with private backups and rollback
 - [ ] Validate clean installations and pin a reproducible integrated configuration
 - [x] Observe G5.1 external execution alongside role-based routing in one production session
-- [ ] Repeat G5.1 on controlled workloads and investigate transition overhead, context regression and late observations
+- [x] Investigate startup transition overhead; publish failed G6(a) and corrected G6(a.1) experiments
+- [ ] Repeat G6(a.1) on longer idle waits and controlled workloads
+- [ ] G6(b): investigate context regression; G6(c): delegation; G6(d): compaction
 - [x] Publish configuration examples and offline audit tooling
 - [x] Publish recovered quota controller and quota-aware Long Jobs patch
 - [x] Add offline CI, contribution templates and release preparation

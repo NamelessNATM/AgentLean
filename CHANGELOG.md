@@ -2,6 +2,15 @@
 
 Changes to AgentLean are recorded here. Historical generations describe experiments, not previous software releases.
 
+## v0.1.2 — Verified startup experiments
+
+- Publish G6(a) failure and G6(a.1) correction, exact-base experiment sources, policy, staging tests, anonymous timing/model/receipt datasets and charts.
+- Observe three verified running receipts and zero directly detected status commands after correction. Median first in-job observation offset fell from 5.500 to 0.484 seconds; this is not request latency or measured quota savings.
+- Owner mean input rose to 116,673, no workers were linked, polling share rose versus G5.1, and long-idle hibernation remains unverified. Retain G6(a.1) provisionally for startup only; preserve G5.1 rollback.
+- Original pinned patch, quota controller and default installer unchanged. Begin context and delegation forensics before further modifications.
+
+See [v0.1.2 release notes](releases/v0.1.2.md) and [G6 production report](benchmarks/g6-startup.md).
+
 ## v0.1.1 — G5.1 observational evidence
 
 - Add [G5.1 production benchmark](benchmarks/g5.1.md), anonymous job-relative timing data, model-level consumption and updated context/polling charts.

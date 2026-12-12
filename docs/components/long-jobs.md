@@ -45,3 +45,7 @@ Use a harmless authorized command and inspect persisted exit status, log locatio
 - [Upstream README and operations](https://github.com/zycdev/codex-long-jobs)
 - [Pinned release](https://github.com/zycdev/codex-long-jobs/releases/tag/v0.5.0)
 - [AgentLean G3/G5 evidence](../../benchmarks/methodology.md)
+
+## G6 follow-up
+
+The [G6 startup report](../../benchmarks/g6-startup.md) documents a failed first deterministic verification experiment and a corrected exec-tolerant predicate, provisionally successful for three observed startup receipts. See the [optional staged experiments](../../integrations/quota-aware-long-jobs/experiments/README.md). This does not establish sustained hibernation, queue consumption or equivalent-work savings.

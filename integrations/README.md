@@ -43,3 +43,7 @@ python3 -B -m unittest discover -s integrations/quota-aware-long-jobs/tests -v
 ```
 
 These tests require no provider calls, agent launches or installed upstream projects. After a reviewed patch application, also run the recovered upstream integration tests and upstream suite as described in the [Long Jobs guide](quota-aware-long-jobs/README.md). A fresh integrated installation and real-session verification are still required. Do not enable dependent policies until that validation is complete.
+
+## Optional G6 startup experiments
+
+The [G6 experimental directory](quota-aware-long-jobs/experiments/README.md) preserves exact-base startup transformations, tests and rollback. The [production report](../benchmarks/g6-startup.md) records G6(a) failure and G6(a.1) provisional receipt acceptance. These are not selected by the default installer; the original patch and launcher remain unchanged.

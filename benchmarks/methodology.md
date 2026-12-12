@@ -44,3 +44,7 @@ Full snapshot recorded 23 calls without matched results, 200 unmatched results, 
 ## Future controlled protocol
 
 Use identical task specifications, starting revisions, permissions, model/reasoning settings, environment and acceptance tests. Record all parent and worker usage, cached/uncached input, output, retries, compaction, errors, completion and verification results. Capture quota before/after including reset identity. Repeat across tasks; compare verified work rather than context alone. Publish negative results and distinguish production observations from controlled experiments.
+
+## G6 follow-up production observations
+
+Two subsequent owner sessions are described in the [G6 startup report](g6-startup.md). G6(a) included three explicitly linked workers and G6(a.1) none. The same v0.1.0 auditor and whole-session selection were used. Anonymous model, job and receipt tables are included. The historical global audit snapshot above was not recomputed for this release. Startup receipt command matching is static and may miss dynamic dispatch; relative inference timestamps do not prove request-level inactivity or exact verification latency. Historical line numbers shifted; timestamp plus argument-fingerprint matching recovered all 71 targeted G5.1 records. No raw transcript or job state is published. The G6(a.1) acceptance applies only to the observed startup receipts, not the full optimization stack.

@@ -83,3 +83,7 @@ Use a unique job name. Preserve exact owner, cwd and permissions; do not poll or
 ## Rollback
 
 Disable new launches first. Identify owned jobs in the dedicated state directory and finish or cancel only authorized jobs; verify durable status. Keep the existing patched checkout and state intact until all pending delivery/recovery is resolved. Remove only the wrapper and corresponding instruction fragment after backing them up, then remove the dedicated checkout only when no process or unresolved job uses it. Preserve logs and private state; do not reset upstream or an unrelated active checkout. No installer or destructive cleanup runs automatically.
+
+## Optional verified-start experiments
+
+See [G6 experiments](experiments/README.md) for separately staged exact-base transformations and [observed results](../../benchmarks/g6-startup.md). Do not deploy the rejected G6(a) intermediate by itself. G6(a.1) preserves the original quota and delivery policy; broader validation is pending.
