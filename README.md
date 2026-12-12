@@ -4,7 +4,7 @@
 
 [![Status](https://img.shields.io/badge/status-experimental-F5BC71?style=flat-square)](benchmarks/methodology.md)
 [![Offline CI](https://github.com/NamelessNATM/AgentLean/actions/workflows/ci.yml/badge.svg)](https://github.com/NamelessNATM/AgentLean/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0%20experimental-64748b?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.1%20experimental-64748b?style=flat-square)](CHANGELOG.md)
 [![First harness](https://img.shields.io/badge/first%20harness-Codex-60A5FA?style=flat-square)](https://github.com/openai/codex)
 [![License](https://img.shields.io/badge/license-MIT-4DE1B6?style=flat-square)](LICENSE)
 
@@ -34,7 +34,7 @@ Read the [modular toolbox](docs/README.md) and [getting-started guide](docs/gett
 
 **Measure your own workflow:** use the [offline measurement toolkit](tools/README.md) to audit Codex transcripts, include worker consumption, find historical baseline candidates and diagnose polling regressions. No extra model calls or dependencies are required; review local output before sharing.
 
-**Schedule work safely:** review the [quota-aware execution integration](integrations/README.md), including the original controller, pinned Long Jobs patch, offline tests and manual setup. Live compatibility and G5.1 validation remain pending.
+**Schedule work safely:** review the [quota-aware execution integration](integrations/README.md), including the original controller, pinned Long Jobs patch, offline tests and manual setup. Live compatibility remains pending; see the [G5.1 production observation](benchmarks/g5.1.md).
 
 ## Toolbox & credits
 
@@ -61,13 +61,13 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 
 ## Results
 
-| 2.26B | 196 | 15,602 | 13,889 |
+| 2.319B | 198 | 16,169 | 14,416 |
 | :---: | :---: | :---: | :---: |
 | Cumulative input tokens audited | Sessions | Inference observations | Outer tool calls |
 
-*Historical audit snapshot, December 11, 2026. Includes multiple workloads and models.*
+*Historical audit snapshot, December 12, 2026. Includes multiple workloads and models.*
 
-<img src="assets/context.svg" alt="Average owner input across generations G1–G5: 164690, 126142, 119048, 126952, 96633 tokens" width="100%">
+<img src="assets/context.svg" alt="Average owner input across generations G1–G5.1: 164690, 126142, 119048, 126952, 96633, 105704 tokens" width="100%">
 
 | Generation | Main change | Mean owner input | Context ratio vs G1 |
 | :--- | :--- | ---: | ---: |
@@ -76,6 +76,7 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 | G3 | Event-driven external execution | 119,048 | 1.383× |
 | G4 | Forced batching — rolled back | 126,952 | 1.297× |
 | G5 | Role-based native delegation | 96,633 | 1.704× |
+| G5.1 | Explicit long-job routing | 105,704 | 1.558× |
 
 **G5 recorded 41.3% lower mean owner input than G1.** Its Luna workers averaged 65,196 input tokens per inference versus 125,773 historically (48.2% lower). No source edits were detected in the two Luna workers.
 
@@ -84,11 +85,15 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 
 ### Not every optimization works
 
-<img src="assets/polling.svg" alt="Polling frequency across G2–G5: 28.23%, 4.93%, 30.15%, 25.33%" width="100%">
+<img src="assets/polling.svg" alt="Polling frequency across G2–G5.1: 28.23%, 4.93%, 30.15%, 25.33%, 0.41%" width="100%">
 
 G3 demonstrated eight verified idle intervals totaling 664 seconds without parent inference or polling during those intervals. G4's added batching policy coincided with a regression and was rolled back. G5 still recorded 95 owner polls, of which 72 concerned 15 longer verification pipelines. No Long Jobs invocation was detected in G5.
 
-G5.1 explicitly routes eligible long pipelines through the supervisor. **Validation is pending.** Native blocking waits are configured, but zero-inference waiting and quota-safe automatic native waking have not been established.
+G5.1 explicitly routes eligible long pipelines through the supervisor. In one production session, owner polling fell from 95/375 to 2/493 calls (**98.4% relative reduction in polling share**). 32 jobs reached terminal states and all completion notifications were marked queued. Owner mean context rose 9.39% versus G5; the workloads differ.
+
+<img src="assets/hibernation.svg" alt="G5.1: 2946.064 of 3277 summed job seconds followed the last recorded owner inference observation" width="100%">
+
+89.90% of summed job duration was after the final recorded owner inference observation. This is not deduplicated wall-clock time or proof of zero in-flight requests. See the [G5.1 report and anonymized data](benchmarks/g5.1.md). Native blocking waits and quota-safe automatic native waking remain unverified.
 
 ### Why delegate discovery?
 
@@ -135,12 +140,13 @@ The diagram describes the intended architecture, not a claim that every branch w
 
 ## Roadmap
 
-- [x] Historical audit and G1–G5 observational measurements
+- [x] Historical audit and G1–G5.1 observational measurements
 - [x] Report unsuccessful experiments as well as positive results
 - [x] Publish component catalog, upstream attribution and staged adoption guidance
 - [x] Publish an experimental modular installer with private backups and rollback
 - [ ] Validate clean installations and pin a reproducible integrated configuration
-- [ ] Validate G5.1 hibernation alongside role-based routing
+- [x] Observe G5.1 external execution alongside role-based routing in one production session
+- [ ] Repeat G5.1 on controlled workloads and investigate transition overhead, context regression and late observations
 - [x] Publish configuration examples and offline audit tooling
 - [x] Publish recovered quota controller and quota-aware Long Jobs patch
 - [x] Add offline CI, contribution templates and release preparation

@@ -30,7 +30,7 @@ flowchart TD
     I -->|Denied| Y
 ```
 
-The diagram describes the intended flow, not an atomic reservation or enforced account-wide policy. Native queue consumption can occur after admission; a later agent turn must recheck quota and permissions. No automatic reset scheduler is included. The model must still follow the scheduling policy and select eligible jobs. G5.1 production validation is pending.
+The diagram describes the intended flow, not an atomic reservation or enforced account-wide policy. Native queue consumption can occur after admission; a later agent turn must recheck quota and permissions. No automatic reset scheduler is included. The model must still follow the scheduling policy and select eligible jobs. See the [G5.1 production observation](../benchmarks/g5.1.md); repeatability, queue consumption and clean installation remain unverified.
 
 ## Offline validation
 

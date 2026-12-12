@@ -38,7 +38,7 @@ The observed environment used a Linux VSCodium Flatpak, with a separately select
 
 ## Evidence and version status
 
-The historical version reports are in the individual guides. They are not a dependency lockfile. The original G1–G5 measurements are observational; exact checkout hashes are missing for several components. The source-reviewed entry points in these guides may be newer than historical installations. Sanitized configurations and the recovered quota-aware delivery code are published. A clean integrated install and full reproducible lockfile remain pending. G5.1 has not been production-validated.
+The historical version reports are in the individual guides. They are not a dependency lockfile. The original G1–G5 measurements are observational; exact checkout hashes are missing for several components. The source-reviewed entry points in these guides may be newer than historical installations. Sanitized configurations and the recovered quota-aware delivery code are published. A clean integrated install and full reproducible lockfile remain pending. One G5.1 production observation is documented in the [benchmark report](../benchmarks/g5.1.md); repeatability and full integration remain unverified.
 
 ## Failure handling
 

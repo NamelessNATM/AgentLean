@@ -34,7 +34,7 @@ G3's successful window contained eight verified idle intervals totaling 664 seco
 
 AgentLean evaluated a separate local quota-aware patch against v0.5.0 (recovered upstream commit `4a31fa2982f6724fdf4b00b651c610e08278cd2b`); 157 local tests reportedly passed. The [recovered patch and reproduction instructions](../../integrations/quota-aware-long-jobs/README.md) are published; a fresh full-suite validation is still required. Upstream queue delivery is not quota-gated by our policy. Use event-only/manual resumption if a safe gate is unavailable. A queued message may be consumed later under different quota conditions; the local gate is not an atomic reservation.
 
-G5.1 proposes explicit routing for eligible verification pipelines expected to run at least 20 seconds. That threshold is a hypothesis, not a measured optimum. G5.1 production validation is pending.
+G5.1 proposes explicit routing for eligible verification pipelines expected to run at least 20 seconds. That threshold is a hypothesis, not a measured optimum. One [G5.1 production observation](../../benchmarks/g5.1.md) shows supervisor adoption and reduced polling; repeatability and full integration remain unverified.
 
 ## Validation and rollback
 

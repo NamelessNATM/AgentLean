@@ -1,0 +1,33 @@
+job_ordinal,duration_seconds,outcome,exit_code,delivery_state,owner_observation_offsets_seconds
+1,0,failed,101,queued,
+2,34,failed,101,queued,0.61 3.896 11.281 22.159 24.755 32.466
+3,82,succeeded,0,queued,0.33 4.112 8.509
+4,27,succeeded,0,queued,0.748 4.594 10.614
+5,91,succeeded,0,queued,0.215 4.131 9.908
+6,33,failed,101,queued,0.161 4.195 8.195
+7,497,succeeded,0,queued,0.828 5.313 9.073
+8,83,succeeded,0,queued,0.563 4.59 7.905
+9,56,succeeded,0,queued,0.445 4.359 7.848
+10,86,succeeded,0,queued,0.372 5.129 8.215
+11,86,succeeded,0,queued,0.247 4.084 7.258
+12,94,succeeded,0,queued,0.891 5.444 9.221
+13,80,succeeded,0,queued,0.007 4.221 7.697
+14,45,failed,101,queued,0.761 5.591 8.551
+15,42,succeeded,0,queued,0.717 5.594 9.554
+16,33,succeeded,0,queued,0.203 5.039 7.697
+17,38,succeeded,0,queued,0.03 4.657 7.42
+18,42,succeeded,0,queued,0.571 5.319 7.373
+19,50,succeeded,0,queued,0.175 5.03 7.557
+20,118,succeeded,0,queued,6.113 9.096
+21,31,failed,101,queued,0.896 5.463 8.133
+22,43,succeeded,0,queued,5.826 8.572
+23,136,succeeded,0,queued,0.088 6.217 9.724
+24,152,succeeded,0,queued,0.738 9.127 12.066
+25,120,succeeded,0,queued,6.273 9.095
+26,53,failed,101,queued,0.724 6.784 9.789
+27,198,succeeded,0,queued,0.441 6.246 11.763 17.576 36.243 40.297
+28,130,succeeded,0,queued,0.211 6.205 9.253
+29,132,succeeded,0,queued,0.348 7.058 10.474
+30,133,succeeded,0,queued,0.55 7.609 10.964
+31,203,succeeded,0,queued,5.807 10.332
+32,329,succeeded,0,queued,0.285 4.729 8.08

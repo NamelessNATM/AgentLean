@@ -71,7 +71,7 @@ python3 installer/agentlean.py install --components long-jobs-launcher --apply
 "$HOME/.local/bin/codex-long-jobs-quota" doctor
 ```
 
-Complete the guide's actual-runtime verification and review all limits before enabling the experimental policy. Native queue admission and consumption are not atomic; the launcher is opt-in, not universal enforcement. G5.1 production validation remains pending. If you cannot establish correct completion and quota checks, leave this component disabled.
+Complete the guide's actual-runtime verification and review all limits before enabling the experimental policy. Native queue admission and consumption are not atomic; the launcher is opt-in, not universal enforcement. A [G5.1 production observation](../benchmarks/g5.1.md) exists; this does not validate your installation or remove the verification prerequisite. If you cannot establish correct completion and quota checks, leave this component disabled.
 
 ```bash
 python3 installer/agentlean.py install --components hibernation \

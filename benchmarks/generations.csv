@@ -4,3 +4,4 @@ G2,Context optimization,546,68873596,126142,session,observed
 G3,Hibernation,215,25595372,119048,partial production window,observed
 G4,Forced batching,546,69315986,126952,session,rolled back
 G5,Model routing,382,36913691,96633,owner session,observed
+G5.1,Explicit long-job routing,531,56128890,105704,owner session,observed

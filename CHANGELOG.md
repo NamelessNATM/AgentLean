@@ -2,6 +2,15 @@
 
 Changes to AgentLean are recorded here. Historical generations describe experiments, not previous software releases.
 
+## v0.1.1 — G5.1 observational evidence
+
+- Add [G5.1 production benchmark](benchmarks/g5.1.md), anonymous job-relative timing data, model-level consumption and updated context/polling charts.
+- Observed owner polling share fell from 25.33% to 0.41% (98.40% relative reduction). 32 jobs reached terminal states; 89.90% of summed job duration followed the last recorded owner usage observation.
+- Mean owner input rose 9.39%; combined uncached input per observation fell 21.98%. Workloads differ and these are not causal or quota-saving estimates.
+- Update experimental status and documentation; no runtime policy, installer, controller or upstream patch changes. Repeatability, clean installation, native waiting and equivalent-work trials remain open.
+
+See [v0.1.1 release notes](releases/v0.1.1.md).
+
 ## v0.1.0 — Initial experimental release
 
 ### Added

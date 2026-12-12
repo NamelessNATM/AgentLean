@@ -24,9 +24,9 @@
     "long-jobs/worktree/tests/test_quota_queue.py": "4a8873afe794f99627817826e0b6ff0633e13c4367f21b6055258d1d0e27e3f6"
   },
   "published_sha256": {
-    "README.md": "b547290613507882e645f323bb7c2ae335648a64d882119d705b718392e9ad0a",
+    "README.md": "e1c14a2743ec0c478f1b1fa182e539d7e04797aad554c80587aa2a01a4d34e62",
     "VALIDATION.md": "46c4672bedb3e12de6b33f61717b2b52c688fd5727f997d3a617dba0a61888bf",
-    "quota-aware-long-jobs/README.md": "3a3debb7a970740457c1e93c8878ab66c8c5e88efa618c0b2ffa739b1ff07157",
+    "quota-aware-long-jobs/README.md": "e2832e96eae5c82b590ab42acac8fbe05f96dc71e69fcda235a6d50a859be0f6",
     "quota-aware-long-jobs/UPSTREAM.md": "9ce870e5263a4fdf1b4298730b7e3b6ce793474d0be2927c0ebd68494f4bab17",
     "quota-aware-long-jobs/launcher/codex-long-jobs-quota": "4aa07df8cede2f103737ebafdc0c1a66e714cc940d3c74ca565a4858010f8cca",
     "quota-aware-long-jobs/licenses/Codex-Long-Jobs-MIT.txt": "05e33d14168bd70ce17d862d8eda8f30fb09e6bf91ed5f21c7412cd1e090589b",
@@ -41,5 +41,9 @@
     "scripts/codex_long_jobs.py": "9f0031c6ba5895d58d4109e3e6e427bab42e8dcc",
     "scripts/queue_wake.py": "f195c1483c9cd2e134e6f8831208718b866a7c0a"
   },
-  "note": "Original controller, launcher and tracked patch preserved. New-file diff hunks reproduce recovered quota_gate.py and test_quota_queue.py. No runtime histories or private state shipped."
+  "note": "Original controller, launcher and tracked patch preserved. New-file diff hunks reproduce recovered quota_gate.py and test_quota_queue.py. No runtime histories or private state shipped. v0.1.1 updates two documentation hashes only; original v0.1.0 documentation hashes retained separately. All recovered and executable hashes unchanged.",
+  "v0.1.0_documentation_sha256": {
+    "README.md": "b547290613507882e645f323bb7c2ae335648a64d882119d705b718392e9ad0a",
+    "quota-aware-long-jobs/README.md": "3a3debb7a970740457c1e93c8878ab66c8c5e88efa618c0b2ffa739b1ff07157"
+  }
 }
