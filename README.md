@@ -61,15 +61,29 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 
 ## Results
 
+### Latest production observation · December 14, 2026
+
+| **57,604** | **65.02% lower** | **43.31% lower** |
+| :---: | :---: | :---: |
+| Mean owner input per inference | Mean owner input vs G1 | Owner uncached input per inference vs G5 |
+
+**Lowest observed mean owner input to date — 2.86× context ratio relative to G1.** After automatic Graphify rebuilding was confirmed, a short production session recorded 76 owner and 30 linked worker observations, with zero detected owner polling calls (0/74). Combined uncached input per observation was 20.62% lower than G5, but 1.75% higher than G5.1.
+
+*Preliminary observation, not a new accepted generation. Workloads and durations differ; actual graph navigation, equivalent-work performance, quota savings and Graphify-specific causation remain unverified.*
+
+[Read the production report](benchmarks/graphify-maintenance.md) · [Anonymized model data](benchmarks/graphify-maintenance-models.csv)
+
+### Historical audit scale
+
 | 2.319B | 198 | 16,169 | 14,416 |
 | :---: | :---: | :---: | :---: |
 | Cumulative input tokens audited | Sessions | Inference observations | Outer tool calls |
 
 *Historical audit snapshot, December 12, 2026. Includes multiple workloads and models.*
 
-<img src="assets/context.svg" alt="Average owner input across generations G1–G6(a.1): 164690, 126142, 119048, 126952, 96633, 105704, 86926, 116673 tokens" width="100%">
+<img src="assets/context.svg" alt="Mean owner input: G1 164690, G2 126142, G3 119048, G4 126952, G5 96633, G5.1 105704, G6(a) 86926, G6(a.1) 116673; preliminary Graphify maintenance observation 57604 tokens" width="100%">
 
-| Generation | Main change | Mean owner input | Context ratio vs G1 |
+| Generation / observation | Main change | Mean owner input | Context ratio vs G1 |
 | :--- | :--- | ---: | ---: |
 | G1 | Initial optimization stack | 164,690 | 1.000× |
 | G2 | Context optimization | 126,142 | 1.306× |
@@ -79,6 +93,7 @@ Upstream license terms differ; AgentLean's MIT license covers its original mater
 | G5.1 | Explicit long-job routing | 105,704 | 1.558× |
 | G6(a) | Verified start — rejected | 86,926 | 1.895× |
 | G6(a.1) | Exec-tolerant startup — provisional | 116,673 | 1.412× |
+| **Maintenance observation** | Graphify rebuild confirmed — preliminary, not a generation | **57,604** | **2.859×** |
 
 **G5 recorded 41.3% lower mean owner input than G1.** Its Luna workers averaged 65,196 input tokens per inference versus 125,773 historically (48.2% lower). No source edits were detected in the two Luna workers.
 
@@ -104,12 +119,6 @@ G6(a) attempted to replace model-driven startup status checks with a determinist
 <img src="assets/startup.svg" alt="Median first in-job inference observation offset: G6(a) 5.500 seconds, G6(a.1) 0.484 seconds" width="100%">
 
 [Production report and anonymous datasets](benchmarks/g6-startup.md) · [Optional exact-base experiments and rollback](integrations/quota-aware-long-jobs/experiments/README.md). The default installer and original pinned patch are unchanged. G6(a.1) is provisionally retained for startup only, not a whole-stack efficiency acceptance.
-
-### Graphify maintenance: preliminary production observation
-
-After automatic graph rebuilding was confirmed, one short production session recorded mean owner input of 57,604 tokens (40.39% below G5 and 65.02% below G1) and 43.31% lower owner uncached input per observation than G5. Combined uncached input per observation fell 20.62% against G5 but rose 1.75% against G5.1. No owner poll-tagged calls were detected. Workload, duration and delegation differ; actual graph navigation and causal savings remain unverified. This is not a new accepted generation.
-
-[Production observation and anonymous data](benchmarks/graphify-maintenance.md).
 
 ### Why delegate discovery?
 
