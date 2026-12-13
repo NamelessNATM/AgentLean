@@ -105,6 +105,12 @@ G6(a) attempted to replace model-driven startup status checks with a determinist
 
 [Production report and anonymous datasets](benchmarks/g6-startup.md) · [Optional exact-base experiments and rollback](integrations/quota-aware-long-jobs/experiments/README.md). The default installer and original pinned patch are unchanged. G6(a.1) is provisionally retained for startup only, not a whole-stack efficiency acceptance.
 
+### Graphify maintenance: preliminary production observation
+
+After automatic graph rebuilding was confirmed, one short production session recorded mean owner input of 57,604 tokens (40.39% below G5 and 65.02% below G1) and 43.31% lower owner uncached input per observation than G5. Combined uncached input per observation fell 20.62% against G5 but rose 1.75% against G5.1. No owner poll-tagged calls were detected. Workload, duration and delegation differ; actual graph navigation and causal savings remain unverified. This is not a new accepted generation.
+
+[Production observation and anonymous data](benchmarks/graphify-maintenance.md).
+
 ### Why delegate discovery?
 
 <img src="assets/routing.svg" alt="Historical owner routing candidates: 2751 retrieval, 1838 deterministic, 1240 mutation review, 2109 unresolved or mixed" width="100%">

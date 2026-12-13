@@ -2,6 +2,11 @@
 
 Changes to AgentLean are recorded here. Historical generations describe experiments, not previous software releases.
 
+## Unreleased
+
+- Document the [Graphify maintenance observation](benchmarks/graphify-maintenance.md) and anonymized aggregate model data: 40.39% lower mean owner input and 43.31% lower owner uncached input per inference than G5; combined uncached input per observation 1.75% higher than G5.1.
+- Record graph freshness as a potential historical confounder and add automatic rebuild, coverage and agent-use verification guidance. No new accepted generation, causal savings claim, runtime changes or release version bump.
+
 ## v0.1.2 — Verified startup experiments
 
 - Publish G6(a) failure and G6(a.1) correction, exact-base experiment sources, policy, staging tests, anonymous timing/model/receipt datasets and charts.

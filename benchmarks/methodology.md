@@ -41,6 +41,10 @@ Pre-G5 project scope: 117 sessions. Of 7,938 owner calls, 2,751 retrieval/worker
 
 Full snapshot recorded 23 calls without matched results, 200 unmatched results, 17 duplicate session files, 58 repeated adjacent observations, two missing token-usage records and 80 unmatched poll process groups. Static parsing misses dynamic dispatch; result bytes cannot reliably be assigned to nested operations. Process elapsed is not measured idle time. Original transcripts are not distributed. The first public dataset is aggregate only. No causal, equivalent-work, billing or quota savings can be inferred. No vanilla G0 baseline exists yet.
 
+## Graphify maintenance follow-up
+
+The maintainer reported inconsistent graph refreshing in earlier work and supplied successful post-commit rebuild logs in December 2026. Historical per-session graph freshness is unverified and may confound comparisons. The [maintenance observation](graphify-maintenance.md) uses the latest eligible unlabeled owner and one explicitly linked worker; selection and task equivalence were not independently verified. The original G-series rows remain unchanged. The short session had lower mean owner context and uncached input per observation than G5, but combined uncached input per observation was 1.75% higher than G5.1. No Graphify-specific causal effect is established. Future trials must record checkout identity, graph freshness and coverage, session-specific graph queries and source reads, indexing overhead and all worker consumption.
+
 ## Future controlled protocol
 
 Use identical task specifications, starting revisions, permissions, model/reasoning settings, environment and acceptance tests. Record all parent and worker usage, cached/uncached input, output, retries, compaction, errors, completion and verification results. Capture quota before/after including reset identity. Repeat across tasks; compare verified work rather than context alone. Publish negative results and distinguish production observations from controlled experiments.

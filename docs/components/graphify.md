@@ -35,6 +35,12 @@ Graphify was already present in G1; no standalone G0-to-Graphify savings were me
 
 Choose a known symbol and dependency; compare graph answers with source at HEAD. Refresh stale graphs after edits and branch changes. Measure indexing and query overhead as well as reduced reads. If graph output is wrong, stale or too large, fall back to focused source inspection. Remove only the installed project/user skill, MCP registration and generated files owned by Graphify, using the release-specific uninstall instructions; preserve unrelated config. Do not delete a shared graph without permission.
 
+## Graph freshness and automatic rebuilding
+
+Inspect the installed release's documented Git-hook/watch workflow before enabling automatic rebuilding; preserve existing hooks. Confirm a rebuild after commits and branch changes, and check for failed or overlapping rebuilds. A completed background hook is not proof that the graph is current when the agent starts. Verify graph freshness against the actual checkout and a known changed symbol; account for uncommitted edits as well.
+
+Review unclassified-file warnings and retained nodes before trusting coverage. Exclude only verified irrelevant files using supported ignore rules; do not discard implementation-critical evidence. Confirm the agent actually queries the graph, and keep exact-source verification for implementation and acceptance decisions. Measure graph queries, manual reads and indexing cost separately. See the [preliminary maintenance observation](../../benchmarks/graphify-maintenance.md) for findings and limitations.
+
 ## References
 
 - [Upstream installation and platform support](https://github.com/Graphify-Labs/graphify)

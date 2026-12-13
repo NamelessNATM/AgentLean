@@ -1,0 +1,4 @@
+role,observed_model,inference_records,input_tokens,cached_input_tokens,uncached_input_tokens,output_tokens,reasoning_output_tokens,outer_calls,result_bytes
+Terra,gpt-6.1-terra,76,4377888,4299392,78496,15630,4680,74,205788
+Luna,gpt-6-luna,30,1484952,1394944,90008,12303,5427,28,265532
+Combined,all_identified,106,5862840,5694336,168504,27933,10107,102,471320
